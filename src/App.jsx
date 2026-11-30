@@ -1,4 +1,4 @@
-import { Button, Card, Eyebrow, Footer, Section } from './components/ui.jsx'
+import { Button, Card, Eyebrow, Footer, Section, WhatsAppIcon } from './components/ui.jsx'
 import HeroVideo from './components/HeroVideo.jsx'
 import SampleCertificate from './components/SampleCertificate.jsx'
 import {
@@ -9,6 +9,7 @@ import {
   schedule,
   requirements,
   faqs,
+  CONTACT,
 } from './content.js'
 
 // Sizes like text-h2, p-card and px-gutter are fluid: they scale with screen width (see index.css).
@@ -35,7 +36,7 @@ function Hero() {
   return (
     <Section className="flex flex-wrap items-center gap-8 !pt-6 sm:gap-12 sm:!pt-16">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-5 sm:gap-6">
-        <Eyebrow>Paid class. 50 seats.</Eyebrow>
+        <Eyebrow>Paid class. 100 seats.</Eyebrow>
         <h1 className="m-0 text-display font-bold leading-[1.05]">This is not a free class.</h1>
         <p className="m-0 max-w-[560px] text-lead text-muted">
           No free webinar that turns into a sales pitch at the end. In 1 week you build a real
@@ -181,7 +182,7 @@ function Pay() {
         <Eyebrow>Course price</Eyebrow>
         <div className="font-display text-price font-bold leading-none">{PRICE}</div>
         <p className="m-0 max-w-[560px] text-large text-muted">
-          50 seats. When they're gone, registration closes.
+          100 seats. When they're gone, registration closes.
         </p>
         <Button href={SIGNUP_HREF} size="lg" shine>
           SECURE MY SEAT!!
@@ -203,6 +204,22 @@ function Faq() {
           </div>
         ))}
       </div>
+
+      <Card className="mt-8 flex flex-wrap items-center justify-between gap-4 p-card-sm sm:mt-10">
+        <div className="min-w-0 flex-[1_1_260px]">
+          <h3 className="mb-1 text-large">Still have questions?</h3>
+          <p className="m-0 text-muted">
+            Chat with us on WhatsApp or email{' '}
+            <a href={`mailto:${CONTACT.email}`} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-accent">
+              {CONTACT.email}
+            </a>
+            .
+          </p>
+        </div>
+        <Button href={CONTACT.whatsappUrl} variant="outline" className="max-sm:w-full">
+          <WhatsAppIcon /> Chat on WhatsApp
+        </Button>
+      </Card>
     </Section>
   )
 }

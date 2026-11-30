@@ -135,3 +135,14 @@ export const bonus = [
     points: ['Image and speed optimisation', 'SEO and link previews', 'Custom domain setup'],
   },
 ]
+
+// Enquiries. These are shown publicly on the site.
+export const CONTACT = {
+  // wa.me needs the number in international format, without + or the leading 0
+  whatsappUrl:
+    'https://wa.me/2348103655096?text=' +
+    encodeURIComponent(
+      "Hi Pleasant 👋 I just saw your Build With AI class and I'm really interested in joining. Before I secure my seat, I'd like to ask: ",
+    ),
+  email: 'xantspace.dev@gmail.com',
+}

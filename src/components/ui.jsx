@@ -1,5 +1,6 @@
 import { motion } from 'motion/react'
 import { SPRING_POP, pressable } from '../springs.js'
+import { CONTACT } from '../content.js'
 
 export function Spinner() {
   return (
@@ -80,10 +81,27 @@ export function Card({ className = '', children }) {
   )
 }
 
+export function WhatsAppIcon({ className = 'size-5' }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={`text-[#25D366] ${className}`} aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
+  )
+}
+
 export function Footer() {
   return (
-    <footer className="border-t border-line px-gutter py-8 text-center text-sm text-subtle">
-      Build With AI by XantSpace.
+    <footer className="flex flex-col items-center gap-2 border-t border-line px-gutter py-8 text-center text-sm text-subtle">
+      <p className="m-0 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+        <span>Enquiries:</span>
+        <a href={CONTACT.whatsappUrl} className="inline-flex min-h-11 items-center gap-1.5 text-fg no-underline hover:text-accent">
+          <WhatsAppIcon className="size-4" /> WhatsApp
+        </a>
+        <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-11 items-center text-fg no-underline hover:text-accent">
+          {CONTACT.email}
+        </a>
+      </p>
+      <p className="m-0">Build With AI by XantSpace.</p>
     </footer>
   )
 }
