@@ -11,7 +11,7 @@ const STILL_PROCESSING = new Set(['ongoing', 'pending', 'processing', 'queued'])
 
 // After Paystack confirms, a short "setting things up" sequence before the group link appears.
 const FINALIZING_STEPS = ['Payment received', 'Reserving your seat', 'Getting your class group ready']
-const STEP_MS = 900
+const STEP_MS = 1400
 
 function Finalizing() {
   const [step, setStep] = useState(0)
