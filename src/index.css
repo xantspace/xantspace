@@ -156,6 +156,34 @@
   }
 }
 
+/* WhatsApp button: a green ring ripples out like an incoming call,
+   and the icon gives a little "ringing" shake at the end of each ripple. */
+@keyframes wa-ring {
+  0% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.5); }
+  70%, 100% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); }
+}
+@keyframes wa-ringing {
+  0%, 76%, 100% { transform: rotate(0); }
+  80% { transform: rotate(-16deg); }
+  84% { transform: rotate(14deg); }
+  88% { transform: rotate(-10deg); }
+  92% { transform: rotate(6deg); }
+  96% { transform: rotate(-2deg); }
+}
+/* Outside @layer so it wins over the button's own border colour. */
+.wa-btn {
+  border-color: rgb(37 211 102 / 0.55);
+  animation: wa-ring 2.6s ease-out infinite;
+}
+.wa-btn:hover {
+  border-color: #25D366;
+  background-color: rgb(37 211 102 / 0.1);
+}
+.wa-btn svg {
+  transform-origin: 50% 60%;
+  animation: wa-ringing 2.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

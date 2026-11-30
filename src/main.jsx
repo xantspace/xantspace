@@ -6,6 +6,7 @@ import App from './App.jsx'
 import SignupPage from './SignupPage.jsx'
 import WelcomePage from './WelcomePage.jsx'
 import BonusPage from './BonusPage.jsx'
+import StudentsPage from './StudentsPage.jsx'
 
 // Minimal hash routing: "#/signup" shows the signup page, anything else the landing page.
 function Root() {
@@ -33,6 +34,7 @@ function Root() {
 
   if (isSignup) return <SignupPage />
   if (isBonus) return <BonusPage />
+  if (hash === '#/students') return <StudentsPage />
   return <App />
 }
 

@@ -181,6 +181,9 @@ function NeedsAndTeacher() {
           it yourself, right there with me. By session 5, you're not just a student.{' '}
           <strong className="text-fg">You're someone with an app to sell.</strong>
         </p>
+        <Button href="#/students" variant="outline" className="mt-6 max-sm:w-full">
+          Hear from our students →
+        </Button>
       </Card>
     </Section>
   )
@@ -255,7 +258,7 @@ function Faq() {
             .
           </p>
         </div>
-        <Button href={CONTACT.whatsappUrl} variant="outline" className="max-sm:w-full">
+        <Button href={CONTACT.whatsappUrl} variant="outline" className="wa-btn max-sm:w-full">
           <WhatsAppIcon /> Chat on WhatsApp
         </Button>
       </Card>

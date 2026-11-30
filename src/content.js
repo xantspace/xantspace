@@ -146,3 +146,27 @@ export const CONTACT = {
     ),
   email: 'xantspace.dev@gmail.com',
 }
+
+// Student testimonials (#/students). Each person approved their quote.
+export const testimonials = [
+  {
+    name: 'Obed Victory',
+    quote:
+      "I really thought it was going to be hard, especially the coding part. But this has been very enlightening as to what we can actually do with AI. I didn't just copy and paste, I understood what I was building. Thank you so much XantSpace for giving me this great impact.",
+  },
+  {
+    name: 'Testimony Nwokocha',
+    quote:
+      "I came in with zero tech background. Like, I didn't even know what VS Code was. Pleasant was patient with every single question, even the ones I felt were stupid. Seeing something I built open on my own phone with a real link? I screamed. Honestly.",
+  },
+  {
+    name: 'Emmanuel Uchenna',
+    quote:
+      "I used to think all this AI talk was hype. What changed my mind was learning how to direct the AI: when to trust it, when to correct it, and how to fix things when it gets them wrong. That's the part nobody else teaches. I now see apps everywhere as business ideas.",
+  },
+  {
+    name: 'Deborah Adesupo',
+    quote:
+      "What I loved most was the design side. Not just making it work but making it look premium. I showed what I built to a friend who runs a small business and the first thing she asked was 'how much will you charge me?' That's when it clicked for me that this is a real skill.",
+  },
+]
