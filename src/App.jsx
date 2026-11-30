@@ -6,6 +6,7 @@ import { SPRING_ENTER } from './springs.js'
 import SampleCertificate from './components/SampleCertificate.jsx'
 import {
   PRICE,
+  PRICE_USD,
   SIGNUP_HREF,
   features,
   sessions,
@@ -222,7 +223,10 @@ function Pay() {
     <Section id="pay">
       <div className="flex flex-col items-center gap-4 rounded-3xl border-2 border-accent bg-surface px-card py-[clamp(2rem,7vw,3rem)] text-center">
         <Eyebrow>Course price</Eyebrow>
-        <div className="font-display text-price font-bold leading-none">{PRICE}</div>
+        <div className="flex flex-col items-center gap-2">
+          <div className="font-display text-price font-bold leading-none">{PRICE}</div>
+          <div className="text-sm font-medium tracking-wide text-subtle">{PRICE_USD}</div>
+        </div>
         <p className="m-0 max-w-[560px] text-large text-muted">
           100 seats. When they're gone, registration closes.
         </p>

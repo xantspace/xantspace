@@ -1,7 +1,7 @@
 import { motion } from 'motion/react'
 import { PageShell } from './SignupPage.jsx'
 import { Button, Eyebrow } from './components/ui.jsx'
-import { PRICE, SIGNUP_HREF, bonus } from './content.js'
+import { PRICE, PRICE_USD, SIGNUP_HREF, bonus } from './content.js'
 import { SPRING_ENTER } from './springs.js'
 
 function BonusCard({ item, index }) {
@@ -65,7 +65,10 @@ export default function BonusPage() {
         </div>
 
         <div className="mt-10 flex flex-col items-center gap-4 rounded-3xl border-2 border-accent bg-surface px-card py-[clamp(2rem,7vw,3rem)] text-center sm:mt-14">
-          <h2 className="m-0 text-h2">All of this for {PRICE}</h2>
+          <h2 className="m-0 text-h2">
+            All of this for {PRICE}{' '}
+            <span className="whitespace-nowrap text-large font-medium text-subtle">({PRICE_USD})</span>
+          </h2>
           <p className="m-0 max-w-[520px] text-large text-muted">
             The shortlet app, 5 live sessions and every bonus lesson above.
           </p>

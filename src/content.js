@@ -1,6 +1,8 @@
 // Page copy and settings. Replace the [BRACKETED] placeholders before launch.
 
 export const PRICE = '₦30,000'
+// Rough dollar equivalent, for display only. Update it if the exchange rate moves a lot.
+export const PRICE_USD = '≈ $20 USD'
 // Display only. The amount actually charged is PRICE_KOBO in api/_paystack.js; keep them matching.
 // Every pay button on the landing page goes to signup first; signup then opens Paystack.
 export const SIGNUP_HREF = '#/signup'
@@ -151,22 +153,30 @@ export const CONTACT = {
 export const testimonials = [
   {
     name: 'Obed Victory',
+    country: 'Ghana',
+    flag: 'gh',
     quote:
       "I really thought it was going to be hard, especially the coding part. But this has been very enlightening as to what we can actually do with AI. I didn't just copy and paste, I understood what I was building. Thank you so much XantSpace for giving me this great impact.",
   },
   {
     name: 'Testimony Nwokocha',
+    country: 'Nigeria',
+    flag: 'ng',
     quote:
-      "I came in with zero tech background. Like, I didn't even know what VS Code was. Pleasant was patient with every single question, even the ones I felt were stupid. Seeing something I built open on my own phone with a real link? I screamed. Honestly.",
+      "I came in with zero tech background. Like, I didn't even know what VS Code was. Pleasant was patient with every single question, even the ones I felt were stupid. Seeing something I built open on my own phone with a real link was unreal.",
   },
   {
     name: 'Emmanuel Uchenna',
+    country: 'South Africa',
+    flag: 'za',
     quote:
       "I used to think all this AI talk was hype. What changed my mind was learning how to direct the AI: when to trust it, when to correct it, and how to fix things when it gets them wrong. That's the part nobody else teaches. I now see apps everywhere as business ideas.",
   },
   {
     name: 'Deborah Adesupo',
+    country: 'Nigeria',
+    flag: 'ng',
     quote:
-      "What I loved most was the design side. Not just making it work but making it look premium. I showed what I built to a friend who runs a small business and the first thing she asked was 'how much will you charge me?' That's when it clicked for me that this is a real skill.",
+      "What I loved most was the design side. Not just making it work but making it look premium. I showed what I built to a friend who runs a small business and the first thing she asked was 'so now you be developer??' That was surreal. I never thought I could do this, but I did.",
   },
 ]

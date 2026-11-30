@@ -9,6 +9,56 @@ import { HOP, HOP_TRANSITION, SPRING_ENTER, SPRING_POP, SPRING_PRESS, pressable 
 // Paystack statuses that mean "not finished yet" rather than "failed".
 const STILL_PROCESSING = new Set(['ongoing', 'pending', 'processing', 'queued'])
 
+// After Paystack confirms, a short "setting things up" sequence before the group link appears.
+const FINALIZING_STEPS = ['Payment received', 'Reserving your seat', 'Getting your class group ready']
+const STEP_MS = 900
+
+function Finalizing() {
+  const [step, setStep] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setStep((s) => Math.min(s + 1, FINALIZING_STEPS.length)), STEP_MS)
+    return () => clearInterval(id)
+  }, [])
+  return (
+    <>
+      <span className="text-accent">
+        <Spinner />
+      </span>
+      <p className="m-0 text-large font-semibold">Setting up your seat…</p>
+      <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-left">
+        {FINALIZING_STEPS.map((label, i) => {
+          const done = i < step
+          const active = i === step
+          return (
+            <motion.li
+              key={label}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: done || active ? 1 : 0.35, x: 0 }}
+              transition={{ ...SPRING_ENTER, delay: i * 0.08 }}
+              className="flex items-center gap-2.5 text-sm"
+            >
+              <span
+                className={`flex size-5 items-center justify-center rounded-full border transition-colors duration-300 ${
+                  done ? 'border-accent bg-accent text-ink' : 'border-line-strong text-subtle'
+                }`}
+              >
+                {done ? (
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                ) : active ? (
+                  <span className="size-1.5 animate-pulse rounded-full bg-accent" />
+                ) : null}
+              </span>
+              <span className={done ? 'text-fg' : 'text-muted'}>{label}</span>
+            </motion.li>
+          )
+        })}
+      </ul>
+    </>
+  )
+}
+
 const buttonClass =
   'mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3 font-semibold text-ink no-underline transition-colors hover:bg-accent-hover'
 
@@ -54,7 +104,12 @@ export default function WelcomePage({ reference }) {
     setState({ status: 'checking' })
     try {
       const result = await checkPayment(reference)
-      if (result.paid) setState({ status: 'paid', name: result.name })
+      if (result.paid) {
+        setState({ status: 'finalizing' })
+        // Let every step tick, then a beat to see the last check mark.
+        await new Promise((r) => setTimeout(r, STEP_MS * FINALIZING_STEPS.length + 500))
+        setState({ status: 'paid', name: result.name })
+      }
       else setState({ status: STILL_PROCESSING.has(result.status) ? 'processing' : 'unpaid' })
     } catch (err) {
       setState({ status: 'error', message: err.message })
@@ -91,6 +146,8 @@ export default function WelcomePage({ reference }) {
                 <p className="m-0 text-muted">Confirming your payment with Paystack…</p>
               </>
             )}
+
+            {state.status === 'finalizing' && <Finalizing />}
 
             {state.status === 'paid' && <Paid name={state.name} reference={reference} />}
 
