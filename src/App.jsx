@@ -1,5 +1,8 @@
 import { Button, Card, Eyebrow, Footer, Section, WhatsAppIcon } from './components/ui.jsx'
+import { motion } from 'motion/react'
 import HeroVideo from './components/HeroVideo.jsx'
+import { tools } from './tools.js'
+import { SPRING_ENTER } from './springs.js'
 import SampleCertificate from './components/SampleCertificate.jsx'
 import {
   PRICE,
@@ -78,6 +81,38 @@ function WhatYoullBuild() {
           <span className="text-accent">+</span> Add a bonus: see the design lessons →
         </Button>
       </div>
+    </Section>
+  )
+}
+
+function Tools() {
+  return (
+    <Section>
+      <h2 className="mb-3 text-h2">Tools you'll use</h2>
+      <p className="mb-6 max-w-[680px] text-large text-muted sm:mb-8">
+        The same tools real developers use every day. You'll set each one up and use it in class.
+      </p>
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4 sm:gap-4">
+        {tools.map((t, i) => (
+          <motion.li
+            key={t.name}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -4 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ ...SPRING_ENTER, delay: i * 0.04 }}
+            style={{ '--brand': t.color }}
+            className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 transition-[border-color,box-shadow] duration-300 hover:border-[var(--brand)] hover:shadow-[0_8px_30px_-12px_var(--brand)]"
+          >
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink">
+              <svg viewBox="0 0 24 24" className="size-6" fill={t.color} aria-hidden="true">
+                <path d={t.path} />
+              </svg>
+            </span>
+            <span className="font-medium">{t.name}</span>
+          </motion.li>
+        ))}
+      </ul>
     </Section>
   )
 }
@@ -231,6 +266,7 @@ export default function App() {
       <main>
         <Hero />
         <WhatYoullBuild />
+        <Tools />
         <Sessions />
         <NeedsAndTeacher />
         <Certificate />

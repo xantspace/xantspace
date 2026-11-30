@@ -142,7 +142,7 @@ export const CONTACT = {
   whatsappUrl:
     'https://wa.me/2348103655096?text=' +
     encodeURIComponent(
-      "Hi Pleasant 👋 I just saw your Build With AI class and I'm really interested in joining. Before I secure my seat, I'd like to ask: ",
+      "Hello Sir 👋 I just saw your Build With AI class and I'm really interested in joining. Before I secure my seat, I'd like to ask: ",
     ),
   email: 'xantspace.dev@gmail.com',
 }
