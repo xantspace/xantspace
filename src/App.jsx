@@ -1,5 +1,6 @@
 import { Button, Card, Eyebrow, Footer, Section } from './components/ui.jsx'
 import HeroVideo from './components/HeroVideo.jsx'
+import SampleCertificate from './components/SampleCertificate.jsx'
 import {
   PRICE,
   SIGNUP_HREF,
@@ -145,6 +146,34 @@ function NeedsAndTeacher() {
   )
 }
 
+function Certificate() {
+  return (
+    <Section id="certificate">
+      <Card className="flex flex-wrap items-center gap-8 overflow-hidden p-card sm:gap-12">
+        <div className="flex min-w-0 flex-[1_1_320px] flex-col items-start gap-4">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="9" r="6" />
+              <path d="M8.5 14 7 22l5-3 5 3-1.5-8" />
+            </svg>
+          </div>
+          <h2 className="m-0 text-h2">Get certified</h2>
+          <p className="m-0 text-large text-muted">
+            Finish the class and build your app to get a XantSpace certificate. Proof you can
+            build real software with AI, ready to share with clients and on LinkedIn.
+          </p>
+          <Button href={SIGNUP_HREF} shine className="mt-2 max-sm:w-full">
+            Get certified
+          </Button>
+        </div>
+        <div className="min-w-0 flex-[1_1_420px] py-2">
+          <SampleCertificate />
+        </div>
+      </Card>
+    </Section>
+  )
+}
+
 function Pay() {
   return (
     <Section id="pay">
@@ -187,6 +216,7 @@ export default function App() {
         <WhatYoullBuild />
         <Sessions />
         <NeedsAndTeacher />
+        <Certificate />
         <Pay />
         <Faq />
       </main>
