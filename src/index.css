@@ -138,6 +138,24 @@
   }
 }
 
+/* Phones can't hover, so the tool cards glow by themselves: a soft swell of each
+   brand's colour, mostly resting, each card on its own random timing (set in App.jsx). */
+@keyframes brand-glow {
+  0%, 30%, 70%, 100% {
+    border-color: var(--color-line);
+    box-shadow: 0 0 0 0 transparent;
+  }
+  50% {
+    border-color: color-mix(in srgb, var(--brand) 55%, var(--color-line));
+    box-shadow: 0 8px 28px -14px var(--brand);
+  }
+}
+@media (hover: none) {
+  .tool-glow {
+    animation: brand-glow var(--glow-dur, 8s) ease-in-out var(--glow-delay, 0s) infinite;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;

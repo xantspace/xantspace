@@ -85,6 +85,10 @@ function WhatYoullBuild() {
   )
 }
 
+// On phones (no hover), each tool card glows on its own random rhythm.
+// Picked once per page load so the timing stays steady while scrolling.
+const glow = tools.map(() => ({ dur: (6 + Math.random() * 5).toFixed(2), delay: (Math.random() * 8).toFixed(2) }))
+
 function Tools() {
   return (
     <Section>
@@ -101,8 +105,8 @@ function Tools() {
             whileHover={{ y: -4 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ ...SPRING_ENTER, delay: i * 0.04 }}
-            style={{ '--brand': t.color }}
-            className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 transition-[border-color,box-shadow] duration-300 hover:border-[var(--brand)] hover:shadow-[0_8px_30px_-12px_var(--brand)]"
+            style={{ '--brand': t.color, '--glow-dur': `${glow[i].dur}s`, '--glow-delay': `${glow[i].delay}s` }}
+            className="tool-glow flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3.5 transition-[border-color,box-shadow] duration-300 hover:border-[var(--brand)] hover:shadow-[0_8px_30px_-12px_var(--brand)]"
           >
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-ink">
               <svg viewBox="0 0 24 24" className="size-6" fill={t.color} aria-hidden="true">
