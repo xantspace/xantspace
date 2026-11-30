@@ -18,7 +18,8 @@ function Header() {
     // and by the mini video player's top offset in HeroVideo.jsx; change all three together.
     <header className="sticky top-0 z-40 border-b border-line/60 bg-ink/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-3 px-gutter sm:h-20">
-        <a href="#" className="whitespace-nowrap font-display text-[clamp(1rem,0.9rem+0.5vw,1.25rem)] font-bold text-fg no-underline">
+        <a href="#" className="whitespace-nowrap font-display text-[clamp(1rem,0.9rem+0.5vw,1.25rem)] font-bold text-fg no-underline inline-flex items-center gap-2">
+          <img src="/logo.png" alt="" width="32" height="32" className="size-8 rounded-lg sm:size-9" />
           XantSpace <span className="font-medium text-subtle max-sm:hidden">/ Build With AI</span>
         </a>
         <Button href={SIGNUP_HREF} size="sm" className="shrink-0">
@@ -42,7 +43,7 @@ function Hero() {
         </p>
         <p className="m-0 text-large">If you're serious, pay and join. If you're not, no wahala.</p>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button href={SIGNUP_HREF}>Secure my seat: {PRICE}</Button>
+          <Button href={SIGNUP_HREF} shine>Secure my seat: {PRICE}</Button>
           <Button href="#build" variant="outline">
             See what you'll build
           </Button>
@@ -153,7 +154,7 @@ function Pay() {
         <p className="m-0 max-w-[560px] text-large text-muted">
           50 seats. When they're gone, registration closes.
         </p>
-        <Button href={SIGNUP_HREF} size="lg">
+        <Button href={SIGNUP_HREF} size="lg" shine>
           SECURE MY SEAT!!
         </Button>
       </div>

@@ -41,14 +41,18 @@ const variants = {
   outline: 'border border-line-strong text-fg font-medium hover:border-subtle',
 }
 
-export function Button({ href, variant = 'primary', size = 'md', className = '', children }) {
+// `shine` sweeps a light streak across the button every few seconds.
+export function Button({ href, variant = 'primary', size = 'md', shine = false, className = '', children }) {
   return (
     <motion.a
       href={href}
       {...pressable}
-      className={`inline-flex items-center justify-center no-underline transition-colors ${sizes[size]} ${variants[variant]} ${className}`}
+      className={`relative inline-flex items-center justify-center overflow-hidden no-underline transition-colors ${sizes[size]} ${variants[variant]} ${className}`}
     >
-      {children}
+      {shine && (
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 shine-streak" />
+      )}
+      <span className="relative inline-flex items-center gap-2">{children}</span>
     </motion.a>
   )
 }

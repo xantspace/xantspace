@@ -69,7 +69,7 @@ export default function BonusPage() {
           <p className="m-0 max-w-[520px] text-large text-muted">
             The shortlet app, 5 live sessions and every bonus lesson above.
           </p>
-          <Button href={SIGNUP_HREF} size="lg">
+          <Button href={SIGNUP_HREF} size="lg" shine>
             SECURE MY SEAT!!
           </Button>
         </div>

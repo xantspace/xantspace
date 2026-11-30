@@ -219,7 +219,7 @@ export default function SignupForm({ onSubmit }) {
                     className="relative min-h-12 w-full overflow-hidden rounded-xl bg-accent px-6 py-3.5 text-base font-semibold sm:py-4 sm:text-lg text-ink transition-colors hover:bg-accent-hover disabled:cursor-wait disabled:opacity-80"
                   >
                     {!submitting && (
-                      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/4 animate-shine bg-white/45" />
+                      <span aria-hidden="true" className="pointer-events-none absolute inset-0 shine-streak" />
                     )}
                     <span className="relative inline-flex items-center justify-center gap-2">
                       {submitting ? (
